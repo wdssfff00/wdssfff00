@@ -144,18 +144,30 @@ def collect(login, token=None):
     """Return a stats dict built strictly from public repositories."""
     user = api_get(f"/users/{login}", token)
 
-    repos, page = [], 1
+    repos, seen, page = [], set(), 1
     while True:
-        batch = api_get(f"/users/{login}/repos?per_page=100&page={page}&sort=updated", token)
+        # No sort= here: unstable server-side ordering can repeat entries across
+        # pages, which inflates any count derived from the list.
+        batch = api_get(f"/users/{login}/repos?per_page=100&page={page}", token)
         if not batch:
             break
-        repos.extend(batch)
+        for r in batch:
+            if r["id"] not in seen:
+                seen.add(r["id"])
+                repos.append(r)
         if len(batch) < 100:
             break
         page += 1
+        if page > 20:          # hard stop, ~2000 repos
+            break
 
     # ---- the only place `private` is allowed to appear ----
-    public = [r for r in repos if r.get("private") is False]
+    # The profile repo itself must not count as a self-built project: it holds
+    # this generator's output, and would otherwise win the "featured" slot.
+    public = [
+        r for r in repos
+        if r.get("private") is False and r["name"].lower() != login.lower()
+    ]
     owned = [r for r in public if not r.get("fork")]
     forked = [r for r in public if r.get("fork")]
 
@@ -638,7 +650,7 @@ def render_snapshot(s, p, t, W, H, uid):
   <line x1="24" y1="{H-52}" x2="{W-24}" y2="{H-52}" stroke="{t['border_soft']}"/>
   <text x="24" y="{H-31}" fill="{t['muted']}" font-family="{MONO}" font-size="8.5" letter-spacing="0.7">LAST PUBLIC PUSH</text>
   <text x="{W-24}" y="{H-31}" text-anchor="end" fill="{t['text']}" font-family="{MONO}" font-size="10.5" font-weight="600">{s['latest_push']}</text>
-  <text x="24" y="{H-14}" fill="{t['muted']}" font-family="{MONO}" font-size="8">PRIVATE REPOSITORIES ARE NEVER COUNTED</text>
+  <text x="24" y="{H-14}" fill="{t['muted']}" font-family="{MONO}" font-size="8">PROFILE REPO EXCLUDED · PRIVATE NEVER COUNTED</text>
 </svg>'''
 
 
