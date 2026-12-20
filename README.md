@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wdssfff00/wdssfff00/output/hero-dark.svg">
-  <img src="https://raw.githubusercontent.com/wdssfff00/wdssfff00/output/hero-light.svg" alt="Firmware, edge runtime and automation tracking" width="100%">
+  <img src="https://raw.githubusercontent.com/wdssfff00/wdssfff00/output/hero-light.svg" alt="固件、边缘计算与自动化脚本" width="100%">
 </picture>
 
 <p>
