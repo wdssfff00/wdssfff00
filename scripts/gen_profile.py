@@ -35,32 +35,32 @@ COND = "'Inter','Segoe UI','Roboto','Helvetica Neue',Arial,sans-serif"
 # narrow/specific buckets come before the generic ones.
 # --------------------------------------------------------------------------
 CATEGORIES = [
-    ("FIRMWARE / NET", "#f59e0b", [
+    ("固件 / 网络", "#f59e0b", [
         "openwrt", "immortalwrt", "ax6", "cr6608", "padavan", "breed",
         "firmware", "router", "wrt", "openwrt-ci", "proxyip", "proxy",
         "vpngate", "vless", "edgetunnel", "new-pac", "sub", "clash",
         "mihomo", "node", "unlock",
     ]),
-    ("EDGE / WORKERS", "#38bdf8", [
+    ("边缘计算", "#38bdf8", [
         "cf-workers", "cf-pages", "worker", "workers", "cloudflare",
         "pages-", "workers-",
     ]),
-    ("AUTOMATION", "#34d399", [
+    ("自动化脚本", "#34d399", [
         "checkin", "check-in", "signin", "sign-in", "qiandao", "sign",
         "auto", "script", "jd", "ql_", "task", "cron", "sync", "lottery",
         "claim", "study", "coupon", "checkinbox", "update",
     ]),
-    ("BOTS / PLATFORM", "#a78bfa", [
+    ("机器人 / 平台", "#a78bfa", [
         "yunzai", "trss", "bot", "onebot", "teleagent", "bncr", "qq",
         "telegram", "chat", "bili", "bilibili", "danmaku", "coolapk",
         "desktop", "nav",
     ]),
-    ("REVERSE / SEC", "#f472b6", [
+    ("逆向 / 安全", "#f472b6", [
         "unidbg", "jadx", "reverse", "frida", "poc", "pentest", "crack",
         "hook", "dump", "jailbreak", "magisk", "debug", "decode", "exploit",
         "penetration", "dictionary", "blasting", "heretic", "workbench",
     ]),
-    ("GAME / MEDIA / AI", "#fb923c", [
+    ("游戏 / 媒体 / AI", "#fb923c", [
         "mihoyo", "genshin", "hoyo", "korepi", "game", "epic", "spine",
         "bbs", "wzry", "image", "img", "imgs", "music", "netease", "album",
         "pic", "photo", "video", "docs", "radar", "trend", "ai", "gpt",
@@ -68,7 +68,7 @@ CATEGORIES = [
     ]),
 ]
 
-FALLBACK_CAT = ("OTHER", "#94a3b8", [])
+FALLBACK_CAT = ("其他", "#94a3b8", [])
 
 # --------------------------------------------------------------------------
 # Text metrics — SVG has no auto-wrap, so widths are estimated per glyph.
@@ -102,16 +102,32 @@ def fit(s, max_w, size, mono=False):
     return out.rstrip() + "\u2026"
 
 
+def has_cjk(s):
+    return any(ord(c) > 0x2E80 for c in s)
+
+
+def fam(text, mono=True):
+    """CJK glyphs look broken inside a mono face; route them to the sans stack."""
+    if has_cjk(text):
+        return SANS
+    return MONO if mono else SANS
+
+
+def ls(text, latin=1.9, cjk=0.6):
+    """Wide tracking flatters uppercase Latin and ruins Chinese."""
+    return cjk if has_cjk(text) else latin
+
+
 def pill(x, y, label, color, t, size=10.5, h=23, pad=11, mono=True):
     """Return (svg, width) for one tinted rounded label."""
     w = text_w(label, size, mono) + pad * 2
-    fam = MONO if mono else SANS
+    face = fam(label, mono)
     svg = (
         f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" rx="{h/2 if h > 26 else 7}" '
         f'fill="{color}" fill-opacity="{t["tint"]}" '
         f'stroke="{color}" stroke-opacity="{t["pill_border"]}"/>'
         f'<text x="{x + w/2:.1f}" y="{y + h/2 + size*0.36:.1f}" text-anchor="middle" '
-        f'fill="{color}" font-family="{fam}" font-size="{size}" font-weight="600">{escape(label)}</text>'
+        f'fill="{color}" font-family="{face}" font-size="{size}" font-weight="600">{escape(label)}</text>'
     )
     return svg, w
 
@@ -289,36 +305,36 @@ PROFILES = {
     "acct0": dict(
         theme="acct0",
         login="wdssfff00",
-        display="Public Build Log",
-        kicker="PUBLIC PROFILE",
-        tagline_pre="Firmware, edge runtime & automation.",
-        tagline_post="Tracks upstream closely; ships small, sharp tools.",
-        status="PUBLIC-ONLY DATA",
+        display="公开构建日志",
+        kicker="公开主页",
+        tagline_pre="固件、边缘计算与自动化脚本。",
+        tagline_post="紧跟上游，只造小而利的工具。",
+        status="仅公开数据",
         status_color="a3",
-        domains=[("FIRMWARE", "a2"), ("EDGE / CF", "a4"), ("AUTOMATION", "a3")],
-        featured_tag="SELF-BUILT",
-        radar_title="TECH RADAR",
-        stack_title="UPSTREAM STACK",
-        snap_title="PUBLIC SNAPSHOT",
-        recent_title="RECENT PUBLIC PUSHES",
-        alt="Firmware, edge runtime and automation tracking",
+        domains=[("固件", "a2"), ("边缘计算", "a4"), ("自动化", "a3")],
+        featured_tag="自建项目",
+        radar_title="技术雷达",
+        stack_title="技术栈",
+        snap_title="公开数据",
+        recent_title="最近公开更新",
+        alt="固件、边缘计算与自动化脚本",
     ),
     "acct1": dict(
         theme="acct1",
         login="wdss133",
-        display="Build & Integrate",
-        kicker="PUBLIC PROFILE",
-        tagline_pre="Embedded networking & edge delivery.",
-        tagline_post="Custom OpenWRT layers, Cloudflare Workers, reproducible CI.",
-        status="PUBLIC-ONLY DATA",
+        display="构建与集成",
+        kicker="公开主页",
+        tagline_pre="嵌入式网络与边缘交付。",
+        tagline_post="定制 OpenWRT 层、Cloudflare Workers、可复现 CI。",
+        status="仅公开数据",
         status_color="a3",
-        domains=[("OPENWRT", "a2"), ("WORKERS", "a4"), ("SHELL / CI", "a3")],
-        featured_tag="SELF-BUILT",
-        radar_title="TECH RADAR",
-        stack_title="RELATED STACK",
-        snap_title="PUBLIC SNAPSHOT",
-        recent_title="RECENT PUBLIC PUSHES",
-        alt="Embedded networking and edge delivery",
+        domains=[("OpenWRT", "a2"), ("Workers", "a4"), ("Shell / CI", "a3")],
+        featured_tag="自建项目",
+        radar_title="技术雷达",
+        stack_title="技术栈",
+        snap_title="公开数据",
+        recent_title="最近公开更新",
+        alt="嵌入式网络与边缘交付",
     ),
 }
 
@@ -401,12 +417,13 @@ def render_hero(s, p, t, uid="h"):
   <g transform="translate({px:.1f},22)">{pill_svg}</g>
   {card_border(W, H, t, uid)}
 
-  <text x="34" y="46" fill="{t['a1']}" font-family="{MONO}" font-size="10.5" font-weight="700" letter-spacing="2.4">{escape(s['login'].upper())}  /  {p['kicker']}</text>
+  <text x="34" y="46" fill="{t['a1']}" font-family="{MONO}" font-size="10.5" font-weight="700" letter-spacing="1.7">{escape(s['login'].upper())}</text>
+  <text x="{34 + text_w(s['login'].upper(), 10.5, True) + 9:.1f}" y="46" fill="{t['muted']}" font-family="{SANS}" font-size="10.5" font-weight="600" letter-spacing="1.2">/ {escape(p['kicker'])}</text>
 
-  <text x="34" y="104" fill="url(#title{uid})" font-family="{SANS}" font-size="41" font-weight="800" letter-spacing="-0.9">{escape(fit(p['display'], 500, 41))}</text>
+  <text x="34" y="104" fill="url(#title{uid})" font-family="{SANS}" font-size="40" font-weight="800" letter-spacing="0.5">{escape(fit(p['display'], 500, 40))}</text>
 
-  <text x="34" y="138" fill="{t['text']}" font-family="{SANS}" font-size="14.5" font-weight="600">{escape(fit(p['tagline_pre'], 520, 14.5))}</text>
-  <text x="34" y="159" fill="{t['sub']}" font-family="{SANS}" font-size="13">{escape(fit(p['tagline_post'], 540, 13))}</text>
+  <text x="34" y="139" fill="{t['text']}" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="0.3">{escape(fit(p['tagline_pre'], 500, 14))}</text>
+  <text x="34" y="161" fill="{t['sub']}" font-family="{SANS}" font-size="12.5" letter-spacing="0.2">{escape(fit(p['tagline_post'], 520, 12.5))}</text>
 
   {domains}
 
@@ -504,7 +521,7 @@ def render_featured(s, p, t, W, H, uid):
     body = ""
     if repo:
         name = fit(repo["name"], W - 130, 24, mono=False)
-        raw_desc = repo.get("description") or "Self-built tooling, maintained alongside daily work."
+        raw_desc = repo.get("description") or "自建小工具，随日常工作一起维护。"
         lines = wrap(raw_desc, W - 48, 12.5, 2)
         desc_svg = "".join(
             f'<text x="24" y="{129 + i*19}" fill="{t["sub"]}" font-family="{SANS}" font-size="12.5">{escape(l)}</text>'
@@ -516,29 +533,29 @@ def render_featured(s, p, t, W, H, uid):
         size_kb = repo.get("size", 0)
         size_txt = f"{size_kb/1024:.1f} MB" if size_kb >= 1024 else f"{size_kb} KB"
         body = f'''
-  <text x="24" y="30" fill="{t['muted']}" font-family="{MONO}" font-size="9.5" font-weight="700" letter-spacing="1.9">FEATURED  /  PUBLIC REPO</text>
+  <text x="24" y="30" fill="{t['muted']}" font-family="{SANS}" font-size="10" font-weight="700" letter-spacing="0.8">精选项目  /  公开仓库</text>
   <g transform="translate({W-24-tag_w:.1f},18)">{tag_svg}</g>
   <text x="24" y="69" fill="{t['text']}" font-family="{SANS}" font-size="24" font-weight="750" letter-spacing="-0.4">{escape(name)}</text>
   <g transform="translate(24,83)">{pill(0,0,lang,lcolor,t,size=9.5,h=20)[0]}</g>
   {desc_svg}
 
-  <g transform="translate(24,{H-92})" font-family="{MONO}" font-size="9">
-    <text x="0" y="0" fill="{t['muted']}" letter-spacing="0.8">CREATED</text>
-    <text x="62" y="0" fill="{t['sub']}">{repo['created_at'][:10]}</text>
-    <text x="176" y="0" fill="{t['muted']}" letter-spacing="0.8">SIZE</text>
-    <text x="216" y="0" fill="{t['sub']}">{size_txt}</text>
-    <text x="300" y="0" fill="{t['muted']}" letter-spacing="0.8">BRANCH</text>
-    <text x="{W-48}" y="0" fill="{t['sub']}" text-anchor="end">{escape(fit(repo.get('default_branch','main'), 70, 9, True))}</text>
+  <g transform="translate(24,{H-92})" font-size="9.5">
+    <text x="0" y="0" fill="{t['muted']}" font-family="{SANS}" letter-spacing="0.6">创建</text>
+    <text x="27" y="0" fill="{t['sub']}" font-family="{MONO}">{repo['created_at'][:10]}</text>
+    <text x="112" y="0" fill="{t['muted']}" font-family="{SANS}" letter-spacing="0.6">体积</text>
+    <text x="139" y="0" fill="{t['sub']}" font-family="{MONO}">{size_txt}</text>
+    <text x="206" y="0" fill="{t['muted']}" font-family="{SANS}" letter-spacing="0.6">分支</text>
+    <text x="{W-48}" y="0" fill="{t['sub']}" font-family="{MONO}" text-anchor="end">{escape(fit(repo.get('default_branch','main'), 90, 9.5, True))}</text>
   </g>
 
   <line x1="24" y1="{H-62}" x2="{W-24}" y2="{H-62}" stroke="{t['border_soft']}" stroke-width="1"/>
   <g transform="translate(24,{H-34})">
     <circle cx="3" cy="0" r="3" fill="{t['a2']}"/>
     <text x="14" y="4" fill="{t['text']}" font-family="{MONO}" font-size="14" font-weight="700">{repo['stargazers_count']}</text>
-    <text x="{14 + len(str(repo['stargazers_count']))*9 + 6}" y="4" fill="{t['muted']}" font-family="{SANS}" font-size="11.5">stars</text>
+    <text x="{14 + len(str(repo['stargazers_count']))*9 + 6}" y="4" fill="{t['muted']}" font-family="{SANS}" font-size="11">星标</text>
     <circle cx="110" cy="0" r="3" fill="{t['a4']}"/>
     <text x="121" y="4" fill="{t['text']}" font-family="{MONO}" font-size="14" font-weight="700">{repo['forks_count']}</text>
-    <text x="{121 + len(str(repo['forks_count']))*9 + 6}" y="4" fill="{t['muted']}" font-family="{SANS}" font-size="11.5">forks</text>
+    <text x="{121 + len(str(repo['forks_count']))*9 + 6}" y="4" fill="{t['muted']}" font-family="{SANS}" font-size="11">复刻</text>
     <text x="{W-48}" y="4" text-anchor="end" fill="{t['muted']}" font-family="{MONO}" font-size="10.5">{repo['pushed_at'][:10]}</text>
   </g>'''
     else:
@@ -559,7 +576,7 @@ def render_radar_card(s, p, t, W, H, uid):
         bw = max(bw, 6)
         col = r["color"]
         items.append(
-            f'<text x="24" y="{y+9}" fill="{t["sub"]}" font-family="{MONO}" font-size="9.5" font-weight="600" letter-spacing="0.7">{escape(fit(r["name"], 130, 9.5, True))}</text>'
+            f'<text x="24" y="{y+9}" fill="{t["sub"]}" font-family="{SANS}" font-size="9.5" font-weight="600" letter-spacing="0.3">{escape(fit(r["name"], 130, 9.5))}</text>'
             f'<rect x="164" y="{y}" width="{W-164-52}" height="7" rx="3.5" fill="{t["track"]}"/>'
             f'<rect x="164" y="{y}" width="{bw:.1f}" height="7" rx="3.5" fill="{col}" fill-opacity="0.85"/>'
             f'<text x="{W-24}" y="{y+9}" text-anchor="end" fill="{t["text"]}" font-family="{MONO}" font-size="11" font-weight="700">{r["count"]}</text>'
@@ -567,8 +584,8 @@ def render_radar_card(s, p, t, W, H, uid):
         y += 29
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Tech radar">
   {card_frame(W, H, t, uid, t['a4'])}
-  <text x="24" y="30" fill="{t['muted']}" font-family="{MONO}" font-size="9.5" font-weight="700" letter-spacing="1.9">{escape(p['radar_title'])}</text>
-  <text x="{W-24}" y="30" text-anchor="end" fill="{t['muted']}" font-family="{MONO}" font-size="9">PUBLIC REPOS</text>
+  <text x="24" y="30" fill="{t['muted']}" font-family="{SANS}" font-size="10" font-weight="700" letter-spacing="0.8">{escape(p['radar_title'])}</text>
+  <text x="{W-24}" y="30" text-anchor="end" fill="{t['muted']}" font-family="{SANS}" font-size="9.5">公开仓库</text>
   {"".join(items)}
 </svg>'''
 
@@ -620,37 +637,37 @@ def render_stack(s, p, t, W, H, uid):
   <defs>
     <clipPath id="bar{uid}"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="11" rx="5.5"/></clipPath>
   </defs>
-  <text x="24" y="30" fill="{t['muted']}" font-family="{MONO}" font-size="9.5" font-weight="700" letter-spacing="1.9">{escape(p['stack_title'])}</text>
-  <text x="{W-24}" y="30" text-anchor="end" fill="{t['muted']}" font-family="{MONO}" font-size="9">BY LANGUAGE</text>
+  <text x="24" y="30" fill="{t['muted']}" font-family="{SANS}" font-size="10" font-weight="700" letter-spacing="0.8">{escape(p['stack_title'])}</text>
+  <text x="{W-24}" y="30" text-anchor="end" fill="{t['muted']}" font-family="{SANS}" font-size="9.5">按语言统计</text>
   <g clip-path="url(#bar{uid})">{"".join(segs)}</g>
   {"".join(rows)}
-  <text x="24" y="{H-14}" fill="{t['muted']}" font-family="{MONO}" font-size="8.5">{s['lang_total']} PUBLIC REPOS WITH A DETECTED LANGUAGE</text>
+  <text x="24" y="{H-14}" fill="{t['muted']}" font-family="{SANS}" font-size="9">{s['lang_total']} 个公开仓库带语言标记</text>
 </svg>'''
 
 
 def render_snapshot(s, p, t, W, H, uid):
     stats = [
-        ("PUBLIC REPOS", s["total_public"], t["a1"]),
-        ("SELF-BUILT", len(s["owned"]), t["a3"]),
-        ("FORKED", len(s["forked"]), t["a4"]),
+        ("公开仓库", s["total_public"], t["a1"]),
+        ("自建项目", len(s["owned"]), t["a3"]),
+        ("复刻仓库", len(s["forked"]), t["a4"]),
     ]
     rows = []
     y = 58
     for label, val, col in stats:
         rows.append(
-            f'<text x="24" y="{y}" fill="{t["sub"]}" font-family="{MONO}" font-size="9.5" font-weight="600" letter-spacing="0.8">{label}</text>'
+            f'<text x="24" y="{y}" fill="{t["sub"]}" font-family="{SANS}" font-size="10" font-weight="600" letter-spacing="0.6">{label}</text>'
             f'<text x="{W-24}" y="{y+1}" text-anchor="end" fill="{col}" font-family="{MONO}" font-size="15" font-weight="700">{val}</text>'
         )
         y += 28
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Public snapshot">
   {card_frame(W, H, t, uid, t['a2'])}
-  <text x="24" y="30" fill="{t['muted']}" font-family="{MONO}" font-size="9.5" font-weight="700" letter-spacing="1.9">{escape(p['snap_title'])}</text>
-  <text x="{W-24}" y="30" text-anchor="end" fill="{t['muted']}" font-family="{MONO}" font-size="9">EXCL. PRIVATE</text>
+  <text x="24" y="30" fill="{t['muted']}" font-family="{SANS}" font-size="10" font-weight="700" letter-spacing="0.8">{escape(p['snap_title'])}</text>
+  <text x="{W-24}" y="30" text-anchor="end" fill="{t['muted']}" font-family="{SANS}" font-size="9.5">不含私有仓库</text>
   {"".join(rows)}
   <line x1="24" y1="{H-52}" x2="{W-24}" y2="{H-52}" stroke="{t['border_soft']}"/>
-  <text x="24" y="{H-31}" fill="{t['muted']}" font-family="{MONO}" font-size="8.5" letter-spacing="0.7">LAST PUBLIC PUSH</text>
+  <text x="24" y="{H-31}" fill="{t['muted']}" font-family="{SANS}" font-size="9.5" letter-spacing="0.6">最近公开推送</text>
   <text x="{W-24}" y="{H-31}" text-anchor="end" fill="{t['text']}" font-family="{MONO}" font-size="10.5" font-weight="600">{s['latest_push']}</text>
-  <text x="24" y="{H-14}" fill="{t['muted']}" font-family="{MONO}" font-size="8">PROFILE REPO EXCLUDED · PRIVATE NEVER COUNTED</text>
+  <text x="24" y="{H-14}" fill="{t['muted']}" font-family="{SANS}" font-size="8.5">已排除主页仓库本身 · 私有仓库永不计数</text>
 </svg>'''
 
 
@@ -659,21 +676,29 @@ def render_recent(s, p, t, uid="rc"):
     rows = []
     y = 58
     for r in s["recent"][:6]:
-        kind = "FORK" if r.get("fork") else "OWN"
+        kind = "复刻" if r.get("fork") else "自建"
         kcol = t["a4"] if r.get("fork") else t["a3"]
-        lang = r.get("language") or "—"
+        lang = r.get("language")
+        if not lang:
+            kb = r.get("size", 0)
+            if kb >= 1024 * 1024:
+                lang = f"{kb/1024/1024:.1f} GB"
+            elif kb >= 1024:
+                lang = f"{kb/1024:.1f} MB"
+            else:
+                lang = f"{kb} KB"
         rows.append(
             f'<text x="24" y="{y}" fill="{t["text"]}" font-family="{MONO}" font-size="12" font-weight="600">{escape(fit(r["name"], 290, 12, True))}</text>'
             f'<rect x="336" y="{y-10}" width="34" height="15" rx="4" fill="{kcol}" fill-opacity="{t["tint"]}" stroke="{kcol}" stroke-opacity="{t["pill_border"]}"/>'
-            f'<text x="353" y="{y+1}" text-anchor="middle" fill="{kcol}" font-family="{MONO}" font-size="8" font-weight="700">{kind}</text>'
+            f'<text x="353" y="{y+2}" text-anchor="middle" fill="{kcol}" font-family="{SANS}" font-size="8.5" font-weight="700">{kind}</text>'
             f'<text x="388" y="{y}" fill="{t["muted"]}" font-family="{MONO}" font-size="10">{escape(fit(lang, 110, 10, True))}</text>'
             f'<text x="{W-24}" y="{y}" text-anchor="end" fill="{t["muted"]}" font-family="{MONO}" font-size="10">{r["pushed_at"][:10]}</text>'
         )
         y += 25
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Recent public pushes">
   {card_frame(W, H, t, uid, t['a4'])}
-  <text x="24" y="30" fill="{t['muted']}" font-family="{MONO}" font-size="9.5" font-weight="700" letter-spacing="1.9">{escape(p['recent_title'])}</text>
-  <text x="{W-24}" y="30" text-anchor="end" fill="{t['muted']}" font-family="{MONO}" font-size="9">PUBLIC ONLY</text>
+  <text x="24" y="30" fill="{t['muted']}" font-family="{SANS}" font-size="10" font-weight="700" letter-spacing="0.8">{escape(p['recent_title'])}</text>
+  <text x="{W-24}" y="30" text-anchor="end" fill="{t['muted']}" font-family="{SANS}" font-size="9.5">仅公开仓库</text>
   <line x1="24" y1="42" x2="{W-24}" y2="42" stroke="{t['border_soft']}"/>
   {"".join(rows)}
 </svg>'''
@@ -686,7 +711,7 @@ def render_buttons(s, p, t, uid="bt"):
     specs = []
     if repo:
         specs.append((repo["name"], t["a1"], "featured"))
-    specs.append(("TECH RADAR", t["a2"], "repos"))
+    specs.append(("全部公开仓库", t["a2"], "repos"))
     out = {}
     for label, col, slug in specs:
         w = text_w(label, 11.5, True) + 54
