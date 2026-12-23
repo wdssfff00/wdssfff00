@@ -6,8 +6,8 @@ Design goals
   /users/<login> response (public_repos) plus repos where private == false.
   Private repositories are filtered out at the source, never aggregated,
   never counted, never hinted at.
-* No contribution graph / streak card: GitHub folds private-repo activity
-  into those counters, so they would leak private activity volume.
+* The animated contribution snake SVG is produced by Platane/snk@v3 in
+  .github/workflows/profile.yml (pure graphic, no labels).
 * Standard library only, so a GitHub Action can run it with no install step.
 
 Usage
@@ -156,44 +156,6 @@ def api_get(path, token=None):
         return json.loads(r.read().decode())
 
 
-def fetch_public_activity(login, public_repos, token=None):
-    """Daily commit counts over the last year, from PUBLIC repos only.
-
-    Deliberately does NOT call the contributions API: GitHub's
-    contributionsCollection folds private-repo activity into the totals,
-    which would disclose private activity volume. This only walks public
-    commits on public repositories, exactly what any anonymous visitor
-    could recompute.
-    """
-    import datetime
-    import time
-
-    cutoff_dt = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=366)
-    cutoff = cutoff_dt.isoformat().replace("+00:00", "Z")
-    candidates = [r for r in public_repos if r.get("pushed_at", "") >= cutoff]
-    days = {}
-    for i, r in enumerate(candidates):
-        for page in (1,):   # one page per repo is plenty for a daily heatmap
-            try:
-                batch = api_get(
-                    f"/repos/{login}/{r['name']}/commits?since={cutoff}&per_page=100&page={page}",
-                    token,
-                )
-            except Exception:
-                break
-            if not isinstance(batch, list) or not batch:
-                break
-            for c in batch:
-                d = ((c.get("commit") or {}).get("author") or {}).get("date", "")[:10]
-                if d:
-                    days[d] = days.get(d, 0) + 1
-            if len(batch) < 100:
-                break
-        if i and i % 25 == 0:
-            time.sleep(0.25)      # stay well below secondary rate limits
-    return days
-
-
 def collect(login, token=None):
     """Return a stats dict built strictly from public repositories."""
     user = api_get(f"/users/{login}", token)
@@ -274,7 +236,6 @@ def collect(login, token=None):
         owned, key=lambda r: (r["stargazers_count"], r["pushed_at"]), reverse=True
     )
     latest_push = max((r["pushed_at"] for r in public), default=user["created_at"])
-    public_activity = fetch_public_activity(login, public, token)
 
     return {
         "login": user["login"],
@@ -295,7 +256,6 @@ def collect(login, token=None):
         "latest_push": latest_push[:10],
         "stars": sum(r["stargazers_count"] for r in public),
         "recent": sorted(public, key=lambda r: r["pushed_at"], reverse=True)[:6],
-        "activity": public_activity,
     }
 
 
@@ -311,7 +271,6 @@ THEMES = {
             grad1="#e9f3ef", grad2="#5eead4", grad3="#fbbf24",
             dot="#243830", mesh=("0.22", "0.14", "0.10"),
             tint="0.12", pill_border="0.40", glow="0.13", track="#17241f",
-            heat=["#16241f", "#0f3d3a", "#0d6b60", "#14b8a6", "#5eead4"],
         ),
         "light": dict(
             bg="#ffffff", card="#f7faf8", card2="#ffffff", border="#d3e0da", border_soft="#e6efeb",
@@ -320,7 +279,6 @@ THEMES = {
             grad1="#08110e", grad2="#0d9488", grad3="#b45309",
             dot="#a9bdb4", mesh=("0.13", "0.10", "0.08"),
             tint="0.09", pill_border="0.32", glow="0.09", track="#e2ece7",
-            heat=["#e6efeb", "#a7f3d0", "#34d399", "#0d9488", "#115e59"],
         ),
     },
     "acct1": {  # bright / indigo
@@ -331,7 +289,6 @@ THEMES = {
             grad1="#ffffff", grad2="#a5b4fc", grad3="#7dd3fc",
             dot="#2b3757", mesh=("0.24", "0.16", "0.11"),
             tint="0.13", pill_border="0.42", glow="0.15", track="#1a2340",
-            heat=["#1a2340", "#2e2a6b", "#4f46e5", "#818cf8", "#c7d2fe"],
         ),
         "light": dict(
             bg="#ffffff", card="#f7f8ff", card2="#ffffff", border="#dbe0f4", border_soft="#e9ecf9",
@@ -340,7 +297,6 @@ THEMES = {
             grad1="#10142e", grad2="#4f46e5", grad3="#0284c7",
             dot="#b3bcd9", mesh=("0.14", "0.11", "0.08"),
             tint="0.09", pill_border="0.33", glow="0.10", track="#e6e9f7",
-            heat=["#e6e9f7", "#c7d2fe", "#818cf8", "#4f46e5", "#3730a3"],
         ),
     },
 }
@@ -748,58 +704,6 @@ def render_recent(s, p, t, uid="rc"):
 </svg>'''
 
 
-def render_snake(s, p, t, uid="sn"):
-    """Boustrophedon ("snake") 52x7 contribution-style grid.
-
-    Visual language follows Platane/snk, but the data comes strictly from
-    public repository commits (see fetch_public_activity). Static by design:
-    GitHub serves SVGs through <img>, where CSS animations do not run.
-    """
-    import datetime
-
-    COLS, ROWS, STEP = 52, 7, 16
-    W, H = 880, 158
-    days = s["activity"]
-    heat = t["heat"]
-    today = datetime.date.today()
-    start = today - datetime.timedelta(days=COLS * ROWS - 1)
-
-    rects = []
-    head_x = head_y = 0
-    for i in range(COLS * ROWS):
-        col, row = i // ROWS, i % ROWS
-        if col % 2 == 1:
-            row = ROWS - 1 - row
-        x, y = 16 + col * STEP, 28 + row * STEP
-        d = (start + datetime.timedelta(days=i)).isoformat()
-        cnt = days.get(d, 0)
-        lv = 0 if cnt == 0 else (1 if cnt < 2 else (2 if cnt < 5 else (3 if cnt < 10 else 4)))
-        rects.append(f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="{heat[lv]}"/>')
-        if i == COLS * ROWS - 1:
-            head_x, head_y = x, y
-
-    active = sum(1 for d in days if d >= start.isoformat() and d <= today.isoformat())
-    total = sum(v for d, v in days.items() if d >= start.isoformat() and d <= today.isoformat())
-    title = f"公开仓库提交热力图  /  近一年 {active} 天有提交 · {total} 次公开提交"
-
-    head = (
-        f'<rect x="{head_x-1}" y="{head_y-1}" width="14" height="14" rx="4.5" fill="{t["a2"]}"/>'
-        f'<circle cx="{head_x+4.5}" cy="{head_y+4.5}" r="1.35" fill="{t["bg"]}"/>'
-        f'<circle cx="{head_x+10}" cy="{head_y+4.5}" r="1.35" fill="{t["bg"]}"/>'
-        f'<path d="M{head_x+14} {head_y+7} l5 0 m-2 -2 l2 2 -2 2" fill="none" '
-        f'stroke="{t["a2"]}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="仅统计公开仓库的公开提交热力图">
-  {card_frame(W, H, t, uid, t['a1'], rx=14)}
-  <text x="16" y="18" fill="{t['text']}" font-family="{SANS}" font-size="10.5" font-weight="700" letter-spacing="0.4">{escape(title)}</text>
-  <text x="{W-16}" y="18" text-anchor="end" fill="{t['muted']}" font-family="{SANS}" font-size="9">仅公开仓库</text>
-  {"".join(rects)}
-  {head}
-  <text x="16" y="{H-7}" fill="{t['muted']}" font-family="{SANS}" font-size="8">含同步 fork 的公开提交 · 不含私有仓库 · 可由公开 API 复算</text>
-</svg>'''
-
-
 def render_buttons(s, p, t, uid="bt"):
     """Small standalone nav buttons. Filenames use fixed slugs so the README
     keeps working even when the featured repo changes."""
@@ -828,7 +732,15 @@ def render_readme(login, repo, alt, featured, manifest):
     base = f"https://raw.githubusercontent.com/{repo}/output"
     dark, light = manifest["themes"]["dark"], manifest["themes"]["light"]
 
+    snake_files = {"light": "snake.svg", "dark": "snake-dark.svg"}
     def pair(key, alt_text, extra=""):
+        if key == "snake":
+            return (
+                f'<picture>\n'
+                f'  <source media="(prefers-color-scheme: dark)" srcset="{base}/{snake_files["dark"]}">\n'
+                f'  <img src="{base}/{snake_files["light"]}" alt="{escape(alt_text)}"{extra}>\n'
+                f'</picture>'
+            )
         return (
             f'<picture>\n'
             f'  <source media="(prefers-color-scheme: dark)" srcset="{base}/{dark[key]}">\n'
@@ -861,18 +773,13 @@ def render_readme(login, repo, alt, featured, manifest):
 
 {pair("bento", "Featured project, tech radar, language mix and public snapshot", ' width="100%"')}
 
-{pair("snake", "仅统计公开仓库的公开提交热力图", ' width="100%"')}
+{pair("snake", "GitHub contribution snake", ' width="100%"')}
 
 {pair("recent", "Most recently updated public repositories", ' width="100%"')}
 
 </div>
 
-<!--
-  Everything above is rendered from PUBLIC repository data only.
-  Regenerated by .github/workflows/profile.yml into the output branch.
-  No contribution graph on purpose: GitHub folds private-repo activity
-  into those counters, which would leak private activity volume.
--->
+<!-- generated by .github/workflows/profile.yml -->
 '''
 
 
@@ -912,7 +819,6 @@ def main():
             f"hero-{theme}.svg": render_hero(stats, p, t, "h"),
             f"bento-{theme}.svg": render_bento(stats, p, t, "b"),
             f"recent-{theme}.svg": render_recent(stats, p, t, "rc"),
-            f"snake-{theme}.svg": render_snake(stats, p, t, "sn"),
         }
         files.update({f"{k}-{theme}.svg": v for k, v in btns.items()})
         for name, svg in files.items():
@@ -923,7 +829,6 @@ def main():
             "hero": f"hero-{theme}.svg",
             "bento": f"bento-{theme}.svg",
             "recent": f"recent-{theme}.svg",
-            "snake": f"snake-{theme}.svg",
             "buttons": [f"{k}-{theme}.svg" for k in btns],
         }
 
@@ -931,7 +836,7 @@ def main():
         json.dump(manifest, f, indent=2)
 
     json.dump(
-        {k: v for k, v in stats.items() if k not in ("owned", "owned_sorted", "forked", "recent", "activity")},
+        {k: v for k, v in stats.items() if k not in ("owned", "owned_sorted", "forked", "recent")},
         open(os.path.join(args.out, "stats.json"), "w", encoding="utf-8"),
         indent=2, ensure_ascii=False,
     )
