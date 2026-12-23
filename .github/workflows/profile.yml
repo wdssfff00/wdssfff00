@@ -2,7 +2,6 @@ name: profile
 
 on:
   schedule:
-    # refresh twice a day; offset off the hour to dodge the cron stampede
     - cron: "23 2,14 * * *"
   workflow_dispatch:
   push:
@@ -31,6 +30,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/gen_profile.py --out public --repo "${{ github.repository }}"
+
+      - name: Generate animated snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            public/snake.svg?color_snake=%23f59e0b&color_dots=%23e6efeb,%23a7f3d0,%2334d399,%230d9488,%23115e59
+            public/snake-dark.svg?color_snake=%23f59e0b&color_dots=%2316241f,%230f3d3a,%230d6b60,%2314b8a6,%235eead4
 
       - name: Publish to output branch
         env:
