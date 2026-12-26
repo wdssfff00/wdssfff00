@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="210" viewBox="0 0 860 210" role="img" aria-label="wdssfff00 public profile">
+  <defs>
+    <linearGradient id="bgh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1512"/><stop offset="100%" stop-color="#111b17"/>
+    </linearGradient>
+    <linearGradient id="edgeh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="titleh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e9f3ef"/><stop offset="56%" stop-color="#e9f3ef"/><stop offset="100%" stop-color="#5eead4"/>
+    </linearGradient>
+    <radialGradient id="g1h" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2h" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.14"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3h" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.10"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotsh" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#243830"/>
+    </pattern>
+    <linearGradient id="fadeh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.04"/>
+      <stop offset="42%" stop-color="#fff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0.66"/>
+    </linearGradient>
+    <mask id="mh"><rect width="860" height="210" fill="url(#fadeh)"/></mask>
+    <clipPath id="ch"><rect x="0.5" y="0.5" width="859" height="209" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#ch)"><rect width="860" height="210" fill="url(#bgh)"/><ellipse cx="103" cy="0" rx="361" ry="189" fill="url(#g1h)"/><ellipse cx="757" cy="210" rx="327" ry="178" fill="url(#g2h)"/><ellipse cx="473" cy="0" rx="258" ry="147" fill="url(#g3h)"/><rect width="860" height="210" fill="url(#dotsh)" mask="url(#mh)"/></g>
+  <g transform="translate(754.0,22)"><rect x="0.0" y="0" width="72.0" height="22" rx="7" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.40"/><text x="36.0" y="14.6" text-anchor="middle" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="600">仅公开数据</text></g>
+  <rect x="0.5" y="0.5" width="859" height="209" rx="14" fill="none" stroke="url(#edgeh)" stroke-opacity="0.42" stroke-width="1"/><rect x="0" y="0" width="860" height="2.5" fill="url(#edgeh)" opacity="0.85"/>
+
+  <text x="34" y="46" fill="#2dd4bf" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="10.5" font-weight="700" letter-spacing="1.7">WDSSFFF00</text>
+  <text x="99.7" y="46" fill="#6b837a" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2">/ 公开主页</text>
+
+  <text x="34" y="104" fill="url(#titleh)" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="40" font-weight="800" letter-spacing="0.5">公开构建日志</text>
+
+  <text x="34" y="139" fill="#e9f3ef" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="0.3">固件、边缘计算与自动化脚本。</text>
+  <text x="34" y="161" fill="#9fb5ac" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="12.5" letter-spacing="0.2">紧跟上游，只造小而利的工具。</text>
+
+  <rect x="34.0" y="172" width="42.0" height="24" rx="7" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.40"/><text x="55.0" y="187.6" text-anchor="middle" fill="#f59e0b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="600">固件</text><rect x="84.0" y="172" width="62.0" height="24" rx="7" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.40"/><text x="115.0" y="187.6" text-anchor="middle" fill="#38bdf8" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="600">边缘计算</text><rect x="154.0" y="172" width="52.0" height="24" rx="7" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.40"/><text x="180.0" y="187.6" text-anchor="middle" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="600">自动化</text>
+
+  <g transform="translate(728,104)" fill="none">
+    <circle r="54" stroke="#2dd4bf" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2.5 6.5"/>
+    <circle r="37" stroke="#f59e0b" stroke-opacity="0.24" stroke-width="1"/>
+    <circle r="5" fill="#2dd4bf" fill-opacity="0.9"/>
+    <circle r="5" fill="#2dd4bf" fill-opacity="0.28" stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="1">
+      <animate attributeName="r" values="5;17;5" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="fill-opacity" values="0.30;0;0.30" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <g stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2">
+      <line x1="0" y1="-54" x2="0" y2="-47"/><line x1="0" y1="47" x2="0" y2="54"/>
+      <line x1="-54" y1="0" x2="-47" y2="0"/><line x1="47" y1="0" x2="54" y2="0"/>
+    </g>
+    <circle cx="38" cy="-38" r="2.8" fill="#f59e0b"/>
+    <circle cx="-39" cy="37" r="2" fill="#38bdf8"/>
+    <circle cx="-38" cy="-39" r="1.6" fill="#38bdf8" fill-opacity="0.7"/>
+  </g>
+</svg>

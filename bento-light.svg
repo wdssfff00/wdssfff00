@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" role="img" aria-label="Featured project, tech radar, stack and public snapshot">
+  <defs>
+    <linearGradient id="bgb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7faf8"/><stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="edgeb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d9488"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="titleb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#08110e"/><stop offset="56%" stop-color="#08110e"/><stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <radialGradient id="g1b" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.13"/><stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2b" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0.10"/><stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3b" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0.08"/><stop offset="100%" stop-color="#0369a1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotsb" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="0.95" fill="#a9bdb4"/>
+    </pattern>
+    <linearGradient id="fadeb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.04"/>
+      <stop offset="42%" stop-color="#fff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0.66"/>
+    </linearGradient>
+    <mask id="mb"><rect width="860" height="470" fill="url(#fadeb)"/></mask>
+    <clipPath id="cb"><rect x="0.5" y="0.5" width="859" height="469" rx="14"/></clipPath>
+  </defs>
+  <g transform="translate(0,0)"><svg xmlns="http://www.w3.org/2000/svg" width="424" height="248" viewBox="0 0 424 248" role="img">
+  <defs>
+    <clipPath id="cfa"><rect x="0.5" y="0.5" width="423" height="247" rx="13"/></clipPath>
+    <linearGradient id="ffa" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f7faf8"/>
+    </linearGradient>
+    <linearGradient id="efa" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.30"/>
+      <stop offset="48%" stop-color="#d3e0da" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.42"/>
+    </linearGradient>
+    <radialGradient id="glfa" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#cfa)">
+    <rect width="424" height="248" fill="url(#ffa)"/>
+    <ellipse cx="356" cy="0" rx="195" ry="154" fill="url(#glfa)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="423" height="247" rx="13" fill="none" stroke="url(#efa)" stroke-width="1"/>
+  <rect x="0" y="0" width="424" height="2" fill="#0d9488" opacity="0.6"/>
+  
+  <text x="24" y="30" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.8">精选项目  /  公开仓库</text>
+  <g transform="translate(340.0,18)"><rect x="0.0" y="0" width="60.0" height="21" rx="7" fill="#047857" fill-opacity="0.09" stroke="#047857" stroke-opacity="0.32"/><text x="30.0" y="13.9" text-anchor="middle" fill="#047857" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5" font-weight="600">自建项目</text></g>
+  <text x="24" y="69" fill="#08110e" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="750" letter-spacing="-0.4">tgimg</text>
+  <g transform="translate(24,83)"><rect x="0.0" y="0" width="79.0" height="20" rx="7" fill="#b45309" fill-opacity="0.09" stroke="#b45309" stroke-opacity="0.32"/><text x="39.5" y="13.4" text-anchor="middle" fill="#b45309" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="9.5" font-weight="600">JavaScript</text></g>
+  <text x="24" y="129" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="12.5">自建小工具，随日常工作一起维护。</text>
+
+  <g transform="translate(24,156)" font-size="9.5">
+    <text x="0" y="0" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" letter-spacing="0.6">创建</text>
+    <text x="27" y="0" fill="#3f534b" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace">2024-09-13</text>
+    <text x="112" y="0" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" letter-spacing="0.6">体积</text>
+    <text x="139" y="0" fill="#3f534b" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace">1.7 MB</text>
+    <text x="206" y="0" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" letter-spacing="0.6">分支</text>
+    <text x="376" y="0" fill="#3f534b" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" text-anchor="end">main</text>
+  </g>
+
+  <line x1="24" y1="186" x2="400" y2="186" stroke="#e6efeb" stroke-width="1"/>
+  <g transform="translate(24,214)">
+    <circle cx="3" cy="0" r="3" fill="#b45309"/>
+    <text x="14" y="4" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="14" font-weight="700">2</text>
+    <text x="29" y="4" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="11">星标</text>
+    <circle cx="110" cy="0" r="3" fill="#0369a1"/>
+    <text x="121" y="4" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="14" font-weight="700">0</text>
+    <text x="136" y="4" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="11">复刻</text>
+    <text x="376" y="4" text-anchor="end" fill="#6b7f77" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="10.5">2024-09-13</text>
+  </g>
+</svg></g>
+  <g transform="translate(436,0)"><svg xmlns="http://www.w3.org/2000/svg" width="424" height="248" viewBox="0 0 424 248" role="img" aria-label="Tech radar">
+  <defs>
+    <clipPath id="crb"><rect x="0.5" y="0.5" width="423" height="247" rx="13"/></clipPath>
+    <linearGradient id="frb" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f7faf8"/>
+    </linearGradient>
+    <linearGradient id="erb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0.30"/>
+      <stop offset="48%" stop-color="#d3e0da" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.42"/>
+    </linearGradient>
+    <radialGradient id="glrb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#crb)">
+    <rect width="424" height="248" fill="url(#frb)"/>
+    <ellipse cx="356" cy="0" rx="195" ry="154" fill="url(#glrb)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="423" height="247" rx="13" fill="none" stroke="url(#erb)" stroke-width="1"/>
+  <rect x="0" y="0" width="424" height="2" fill="#0369a1" opacity="0.6"/>
+  <text x="24" y="30" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.8">技术雷达</text>
+  <text x="400" y="30" text-anchor="end" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5">公开仓库</text>
+  <text x="24" y="67" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.3">自动化脚本</text><rect x="164" y="58" width="208" height="7" rx="3.5" fill="#e2ece7"/><rect x="164" y="58" width="164.0" height="7" rx="3.5" fill="#34d399" fill-opacity="0.85"/><text x="400" y="67" text-anchor="end" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">32</text><text x="24" y="96" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.3">机器人 / 平台</text><rect x="164" y="87" width="208" height="7" rx="3.5" fill="#e2ece7"/><rect x="164" y="87" width="112.8" height="7" rx="3.5" fill="#a78bfa" fill-opacity="0.85"/><text x="400" y="96" text-anchor="end" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">22</text><text x="24" y="125" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.3">游戏 / 媒体 / AI</text><rect x="164" y="116" width="208" height="7" rx="3.5" fill="#e2ece7"/><rect x="164" y="116" width="87.1" height="7" rx="3.5" fill="#fb923c" fill-opacity="0.85"/><text x="400" y="125" text-anchor="end" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">17</text><text x="24" y="154" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.3">固件 / 网络</text><rect x="164" y="145" width="208" height="7" rx="3.5" fill="#e2ece7"/><rect x="164" y="145" width="56.4" height="7" rx="3.5" fill="#f59e0b" fill-opacity="0.85"/><text x="400" y="154" text-anchor="end" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">11</text><text x="24" y="183" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.3">逆向 / 安全</text><rect x="164" y="174" width="208" height="7" rx="3.5" fill="#e2ece7"/><rect x="164" y="174" width="46.1" height="7" rx="3.5" fill="#f472b6" fill-opacity="0.85"/><text x="400" y="183" text-anchor="end" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">9</text><text x="24" y="212" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.3">边缘计算</text><rect x="164" y="203" width="208" height="7" rx="3.5" fill="#e2ece7"/><rect x="164" y="203" width="15.4" height="7" rx="3.5" fill="#38bdf8" fill-opacity="0.85"/><text x="400" y="212" text-anchor="end" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">3</text>
+</svg></g>
+  <g transform="translate(0,260)"><svg xmlns="http://www.w3.org/2000/svg" width="424" height="210" viewBox="0 0 424 210" role="img" aria-label="Related stack by language">
+  <defs>
+    <clipPath id="csc"><rect x="0.5" y="0.5" width="423" height="209" rx="13"/></clipPath>
+    <linearGradient id="fsc" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f7faf8"/>
+    </linearGradient>
+    <linearGradient id="esc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#047857" stop-opacity="0.30"/>
+      <stop offset="48%" stop-color="#d3e0da" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#047857" stop-opacity="0.42"/>
+    </linearGradient>
+    <radialGradient id="glsc" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#047857" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#047857" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#csc)">
+    <rect width="424" height="210" fill="url(#fsc)"/>
+    <ellipse cx="356" cy="0" rx="195" ry="130" fill="url(#glsc)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="423" height="209" rx="13" fill="none" stroke="url(#esc)" stroke-width="1"/>
+  <rect x="0" y="0" width="424" height="2" fill="#047857" opacity="0.6"/>
+  <defs>
+    <clipPath id="barsc"><rect x="24" y="52" width="376" height="11" rx="5.5"/></clipPath>
+  </defs>
+  <text x="24" y="30" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.8">技术栈</text>
+  <text x="400" y="30" text-anchor="end" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5">按语言统计</text>
+  <g clip-path="url(#barsc)"><rect x="24.0" y="52" width="129.7" height="11" fill="#b45309" fill-opacity="0.85" rx="0"/><rect x="153.7" y="52" width="97.2" height="11" fill="#0d9488" fill-opacity="0.85" rx="0"/><rect x="250.9" y="52" width="45.4" height="11" fill="#047857" fill-opacity="0.85" rx="0"/><rect x="296.3" y="52" width="38.9" height="11" fill="#0369a1" fill-opacity="0.85" rx="0"/><rect x="335.2" y="52" width="19.4" height="11" fill="#b45309" fill-opacity="0.85" rx="0"/><rect x="354.6" y="52" width="45.4" height="11" fill="#6b7f77" fill-opacity="0.85" rx="0"/></g>
+  <circle cx="27" cy="84.0" r="3.4" fill="#b45309"/><text x="38" y="88.0" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11.5" font-weight="600">JavaScript</text><text x="366" y="88.0" text-anchor="end" fill="#6b7f77" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="10.5">20</text><text x="400" y="88.0" text-anchor="end" fill="#b45309" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">34%</text><circle cx="27" cy="109.0" r="3.4" fill="#0d9488"/><text x="38" y="113.0" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11.5" font-weight="600">Python</text><text x="366" y="113.0" text-anchor="end" fill="#6b7f77" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="10.5">15</text><text x="400" y="113.0" text-anchor="end" fill="#0d9488" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">26%</text><circle cx="27" cy="134.0" r="3.4" fill="#047857"/><text x="38" y="138.0" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11.5" font-weight="600">Shell</text><text x="366" y="138.0" text-anchor="end" fill="#6b7f77" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="10.5">7</text><text x="400" y="138.0" text-anchor="end" fill="#047857" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">12%</text><circle cx="27" cy="159.0" r="3.4" fill="#0369a1"/><text x="38" y="163.0" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11.5" font-weight="600">TypeScript</text><text x="366" y="163.0" text-anchor="end" fill="#6b7f77" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="10.5">6</text><text x="400" y="163.0" text-anchor="end" fill="#0369a1" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="11" font-weight="700">10%</text>
+  <text x="24" y="196" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9">58 个公开仓库带语言标记</text>
+</svg></g>
+  <g transform="translate(436,260)"><svg xmlns="http://www.w3.org/2000/svg" width="424" height="210" viewBox="0 0 424 210" role="img" aria-label="Public snapshot">
+  <defs>
+    <clipPath id="csd"><rect x="0.5" y="0.5" width="423" height="209" rx="13"/></clipPath>
+    <linearGradient id="fsd" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f7faf8"/>
+    </linearGradient>
+    <linearGradient id="esd" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0.30"/>
+      <stop offset="48%" stop-color="#d3e0da" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.42"/>
+    </linearGradient>
+    <radialGradient id="glsd" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#csd)">
+    <rect width="424" height="210" fill="url(#fsd)"/>
+    <ellipse cx="356" cy="0" rx="195" ry="130" fill="url(#glsd)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="423" height="209" rx="13" fill="none" stroke="url(#esd)" stroke-width="1"/>
+  <rect x="0" y="0" width="424" height="2" fill="#b45309" opacity="0.6"/>
+  <text x="24" y="30" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.8">公开数据</text>
+  <text x="400" y="30" text-anchor="end" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5">不含私有仓库</text>
+  <text x="24" y="58" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="0.6">公开仓库</text><text x="400" y="59" text-anchor="end" fill="#0d9488" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="15" font-weight="700">118</text><text x="24" y="86" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="0.6">自建项目</text><text x="400" y="87" text-anchor="end" fill="#047857" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="15" font-weight="700">5</text><text x="24" y="114" fill="#3f534b" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="0.6">复刻仓库</text><text x="400" y="115" text-anchor="end" fill="#0369a1" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="15" font-weight="700">113</text>
+  <line x1="24" y1="158" x2="400" y2="158" stroke="#e6efeb"/>
+  <text x="24" y="179" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="9.5" letter-spacing="0.6">最近公开推送</text>
+  <text x="400" y="179" text-anchor="end" fill="#08110e" font-family="'JetBrains Mono','SFMono-Regular','Cascadia Code','DejaVu Sans Mono',ui-monospace,monospace" font-size="10.5" font-weight="600">2026-12-26</text>
+  <text x="24" y="196" fill="#6b7f77" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif" font-size="8.5">已排除主页仓库本身 · 私有仓库永不计数</text>
+</svg></g>
+</svg>
